@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Habit Tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app__header">
+        <h1>Habit Tracker</h1>
+        <p>Build consistency one day at a time.</p>
+      </header>
+
+      <section class="card">
+        <h2>Add habit</h2>
+        <form id="habit-form" class="habit-form">
+          <label for="habit-name">Habit name</label>
+          <div class="habit-form__row">
+            <input
+              id="habit-name"
+              name="habit-name"
+              type="text"
+              placeholder="e.g. Read for 20 minutes"
+              maxlength="80"
+              required
+            />
+            <button type="submit">Add</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card__title-row">
+          <h2>Your habits</h2>
+          <p id="summary" aria-live="polite"></p>
+        </div>
+        <ul id="habit-list" class="habit-list" aria-live="polite"></ul>
+      </section>
+    </main>
+
+    <template id="habit-item-template">
+      <li class="habit-item">
+        <div class="habit-item__info">
+          <h3 class="habit-item__name"></h3>
+          <p class="habit-item__meta"></p>
+        </div>
+        <div class="habit-item__actions">
+          <button class="mark-btn" type="button">Mark done today</button>
+          <button class="delete-btn delete-btn--ghost" type="button">Delete</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
