@@ -1,0 +1,10 @@
+{
+  "name": "habit-tracker-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simple client-side habit tracker",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "check": "node --check app.js"
+  }
+}

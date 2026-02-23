@@ -1,0 +1,153 @@
+:root {
+  color-scheme: light;
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --border: #d7def1;
+  --text: #1f2a44;
+  --muted: #63708d;
+  --primary: #3a6cf4;
+  --primary-hover: #2f5de0;
+  --danger: #c74343;
+  --radius: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: linear-gradient(135deg, #f3f5ff 0%, #eef4ff 100%);
+  color: var(--text);
+}
+
+.app {
+  width: min(900px, 92vw);
+  margin: 2rem auto 3rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.app__header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 2vw + 1rem, 2.4rem);
+}
+
+.app__header p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 8px 28px rgba(59, 108, 244, 0.08);
+}
+
+.card__title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8rem;
+}
+
+.habit-form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.habit-form label {
+  font-weight: 600;
+}
+
+.habit-form__row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input {
+  flex: 1;
+  padding: 0.7rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  background: var(--primary);
+  color: white;
+  transition: background 0.2s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+.habit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.habit-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.habit-item__name {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.habit-item__meta {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.habit-item__actions {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.mark-btn[data-completed='true'] {
+  background: #2f9a61;
+}
+
+.delete-btn--ghost {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid #e8b4b4;
+}
+
+.delete-btn--ghost:hover {
+  background: #fff2f2;
+}
+
+@media (max-width: 640px) {
+  .habit-form__row,
+  .habit-item,
+  .habit-item__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
